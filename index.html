@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hasti Vasani Portfolio</title>
+<meta name="description" content="Hasti Vasani, fashion designer from Surat. Navratri chaniya choli, ethnic and festive wear, client looks and fashion show work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,500;1,6..96,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a young designer's studio, bright and joyful like a garba night
+   IDEA the atelier: clothes rail with hangers, measuring tape, pattern paper, stitched seams, swatches, garment tags
+   PICTURE the hero rail of three swinging hangers holding looks, a needle threading through the page
+   COLOUR hot pink cover, powder blue support, white ground, deep indigo ink
+   TYPE Bodoni Moda masthead + DM Sans text + Caveat for designer's handwritten notes
+   LAYOUT laptop: name across, intro left, rail right; phone: name, rail of two, intro */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14152a);--ink:light-dark(#1c1d3b,#f5eef3);--soft:light-dark(#5a5b78,#bdb8cc);--pink:#e2336f;--pinkd:#b8204f;--blush:light-dark(#fde4ec,#3a1d33);--blue:light-dark(#b9d3f3,#24345e);--blueink:light-dark(#1c1d3b,#eef3ff);--line:light-dark(#e6e3ee,#2c2e4a);--paper:light-dark(#ffffff,#1d1f3a);--chip:light-dark(#f4f6fc,#1e2040)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,56px)}
+h3{font-size:22px}
+p{margin:0 0 1em;max-width:62ch}
+.hand{font-family:Caveat,cursive;font-size:24px;line-height:1.1;color:var(--pink)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--pink);color:#fff;padding:10px max(5vw,16px);border-bottom:2px dashed rgba(255,255,255,.55)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:space-between}
+nav .mark{display:flex;align-items:center;gap:8px;font-family:"Bodoni Moda",serif;font-size:22px;text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:0 20px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;font-weight:500;padding:8px 0;display:inline-block;position:relative}
+nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:4px;border-bottom:2px dashed #fff;transform:scaleX(0);transform-origin:left;transition:transform .35s}
+nav ul a:hover::after,nav ul a:focus-visible::after{transform:scaleX(1)}
+
+/* cover */
+.cover{position:relative;background-color:var(--pink);color:#fff;padding-top:clamp(20px,3vw,40px);padding-bottom:0;overflow:hidden;background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.cover .wrap{position:relative}
+.cover h1{font-size:clamp(60px,13vw,190px);line-height:.9;letter-spacing:-.035em;-webkit-text-stroke:1.6px #fff}
+.cover h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.cover h1 .ln:last-child{font-style:italic;padding-left:clamp(28px,12vw,210px)}
+.cover h1 span span{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(110%);opacity:0}}
+.needle{position:absolute;right:0;top:clamp(10px,3vw,40px);width:min(46%,540px);height:auto;pointer-events:none}
+.needle .thread{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:700;stroke-dashoffset:700;animation:sew 2.6s .6s ease-out forwards}
+.needle .ndl{animation:pop .4s 2.9s both}
+@keyframes sew{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:translateX(-20px)}}
+.cover .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(24px,4vw,56px);align-items:end;margin-top:clamp(16px,2vw,28px)}
+.cover .role{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:500;margin-bottom:12px}
+.cover .role .hand{color:#fff;font-size:26px}
+.intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:14px;margin:8px 0 0}
+.stat{border-top:2px dashed rgba(255,255,255,.7);padding-top:8px}
+.stat b{display:block;font-family:"Bodoni Moda",serif;font-size:30px;font-weight:500;line-height:1.1}
+.stat span{font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 clamp(24px,4vw,48px)}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid #fff;transition:transform .25s}
+.btn::before{content:"";position:absolute;inset:4px;border:1.5px dashed currentColor;border-radius:inherit;opacity:.5}
+.btn.solid{background:#fff;color:var(--pinkd)}
+.btn:hover,.btn:focus-visible{transform:translateY(-3px)}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* clothes rail */
+.rail{position:relative;padding-top:26px}
+.rail::before{content:"";position:absolute;left:-4%;right:-4%;top:14px;height:10px;border-radius:6px;background:linear-gradient(#ffffff,#c9cbd8 55%,#8f92a8);box-shadow:0 3px 0 rgba(0,0,0,.12);z-index:2}
+.rail::after{content:"";position:absolute;left:-2%;top:0;width:10px;height:100%;background:linear-gradient(90deg,#c9cbd8,#fff,#8f92a8);border-radius:4px;opacity:.6}
+.hangers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,28px);position:relative;z-index:3}
+.hanger{transform-origin:50% 0;animation:sway 5s ease-in-out infinite alternate;margin:0}
+.hanger:nth-child(2){animation-delay:-1.7s;animation-duration:5.6s}
+.hanger:nth-child(3){animation-delay:-3.1s;animation-duration:4.6s}
+@keyframes sway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+.hanger svg{display:block;width:62%;margin:-14px auto -6px;overflow:visible}
+.hanger svg path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.hanger .pic{position:relative;aspect-ratio:3/4;overflow:hidden;background:#f0b8cb;border:6px solid #fff;box-shadow:0 18px 30px -18px rgba(40,0,20,.6)}
+.hanger .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;transition:transform .8s}
+.hanger:hover .pic img{transform:scale(1.06)}
+.tag{position:absolute;right:8px;bottom:12px;background:#fff;color:var(--ink);font-size:13px;font-weight:700;padding:5px 10px 5px 18px;clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%)}
+.tag::before{content:"";position:absolute;left:8px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--pink)}
+.hanger:nth-child(2){margin-top:clamp(10px,3vw,40px)}
+
+/* tape */
+.tapewrap{overflow:hidden;padding-block:10px;margin-block:-10px 0;position:relative;z-index:4}
+.tape{position:relative;background:#ffe36e;color:#1c1d3b;height:54px;overflow:hidden;border-block:2px solid #1c1d3b;transform:rotate(-1.2deg) scale(1.03);margin-block:0;}
+.tape::before{content:"";position:absolute;inset:0 0 auto;height:14px;background:repeating-linear-gradient(90deg,#1c1d3b 0 1.5px,transparent 1.5px 10px),repeating-linear-gradient(90deg,#1c1d3b 0 2px,transparent 2px 50px);background-size:auto 8px,auto 14px;background-repeat:repeat-x}
+.tape .run{position:absolute;left:0;top:16px;display:flex;white-space:nowrap;animation:roll 38s linear infinite}
+.tape .run span{display:inline-flex;align-items:center;gap:14px;padding-right:14px;font-weight:700;font-size:17px}
+.tape .run i{font-style:normal;font-size:12px;opacity:.7}
+.tape .run svg{width:18px;height:18px}
+@keyframes roll{to{transform:translateX(-50%)}}
+
+/* headings with thread */
+.ttl{position:relative;display:inline-block;padding-bottom:18px}
+.ttl svg{position:absolute;left:0;bottom:0;width:100%;height:18px;overflow:visible}
+.ttl svg path{fill:none;stroke:var(--pink);stroke-width:2.5;stroke-dasharray:7 6;stroke-linecap:round}
+.head{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:34px}
+.head p{color:var(--soft);margin:8px 0 0}
+
+/* lookbook */
+.lookbook{background:var(--bg);background-image:radial-gradient(color-mix(in srgb,var(--pink) 22%,transparent) 1.2px,transparent 1.4px);background-size:22px 22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{position:relative;font:inherit;font-weight:700;font-size:15px;min-height:46px;padding:0 18px 0 30px;border:0;background:var(--paper);color:var(--ink);cursor:pointer;clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%);box-shadow:inset 0 0 0 1.5px var(--line);transition:background .25s,color .25s,transform .25s}
+.chips button::before{content:"";position:absolute;left:12px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--soft)}
+.chips button:hover{transform:translateX(3px)}
+.chips button[aria-pressed=true]{background:var(--pink);color:#fff}
+.chips button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.look{columns:3 250px;column-gap:26px}
+.look figure{break-inside:avoid;margin:0 0 30px;position:relative;background:var(--paper);padding:10px 10px 14px;box-shadow:0 14px 28px -18px rgba(28,29,59,.55),0 0 0 1px var(--line);transform:rotate(var(--r,0deg));transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s;animation:drop .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*60ms)}
+@keyframes drop{from{opacity:0;transform:translateY(24px) rotate(var(--r,0deg))}}
+.look figure::before{content:"";position:absolute;top:-9px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8fb4,var(--pink) 55%,var(--pinkd));box-shadow:0 3px 4px rgba(0,0,0,.25);z-index:2}
+.look figure:hover{transform:rotate(0) translateY(-6px) scale(1.02);box-shadow:0 24px 40px -18px rgba(28,29,59,.6),0 0 0 1px var(--line);z-index:3}
+.look button{all:unset;cursor:zoom-in;display:block;width:100%;overflow:hidden;background:var(--chip)}
+.look button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.look img{width:100%;height:auto}
+.look figcaption{padding-top:10px;line-height:1.35}
+.look figcaption b{display:block;font-family:Caveat,cursive;font-size:23px;font-weight:700;color:var(--ink)}
+.look figcaption span{font-size:14px;color:var(--soft)}
+
+/* rooh */
+.rooh{background:var(--blue);color:var(--blueink);position:relative}
+.rooh::before,.rooh::after{content:"";position:absolute;left:0;right:0;border-top:2px dashed color-mix(in srgb,var(--blueink) 40%,transparent)}
+.rooh::before{top:12px}
+.rooh::after{bottom:12px}
+.rooh .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.frame{position:relative;padding:12px;background:var(--paper);transform:rotate(-1.5deg);box-shadow:0 24px 40px -24px rgba(0,0,0,.5)}
+.frame::after{content:"";position:absolute;inset:5px;border:1.5px dashed var(--pink);pointer-events:none}
+.frame img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.hangtag{position:absolute;top:-24px;right:22px;width:120px;padding:26px 12px 14px;background:#ffe36e;color:#1c1d3b;text-align:center;clip-path:polygon(50% 0,100% 16%,100% 100%,0 100%,0 16%);transform-origin:50% 0;animation:sway 3.8s ease-in-out infinite alternate;z-index:2}
+.hangtag::before{content:"";position:absolute;top:12px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--blue)}
+.hangtag b{display:block;font-family:"Bodoni Moda",serif;font-size:26px;line-height:1}
+.hangtag small{font-size:13px;font-weight:700}
+.cities{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:22px 0 0}
+.cities li{display:flex;align-items:center;gap:8px;background:var(--paper);color:var(--ink);padding:9px 16px;border-radius:999px;font-weight:700}
+.cities li svg{width:16px;height:16px;color:var(--pink)}
+
+/* about */
+.about .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.polaroid{position:relative;background:var(--paper);padding:12px 12px 46px;box-shadow:0 20px 36px -20px rgba(28,29,59,.6),0 0 0 1px var(--line);transform:rotate(-3deg);max-width:300px}
+.polaroid img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}
+.polaroid .hand{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:26px}
+.polaroid::before,.polaroid::after{content:"";position:absolute;width:86px;height:26px;background:color-mix(in srgb,var(--blue) 80%,transparent);top:-10px}
+.polaroid::before{left:-18px;transform:rotate(-35deg)}
+.polaroid::after{right:-18px;transform:rotate(35deg)}
+.lead{font-family:"Bodoni Moda",serif;font-size:clamp(22px,2.4vw,30px);line-height:1.3;max-width:none;margin-top:22px}
+.care{position:relative;background:var(--paper);padding:26px 22px 20px;box-shadow:0 0 0 1px var(--line);border-radius:4px}
+.care::before{content:"";position:absolute;inset:7px;border:1.5px dashed var(--pink);border-radius:2px;pointer-events:none}
+.care h3{font-family:"DM Sans",sans-serif;font-size:14px;font-weight:700;letter-spacing:0;color:var(--soft);margin-bottom:6px}
+.care .row{padding:12px 0;border-bottom:1px dashed var(--line)}
+.care .row:last-child{border-bottom:0}
+.care small{display:block;color:var(--pink);font-weight:700;font-size:13px}
+.care strong{display:block;font-size:18px}
+
+/* skills */
+.skills{background:var(--blush)}
+.skills .grid{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.form svg{width:100%;height:auto;max-height:520px}
+.form .ln{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.form .fl{fill:var(--pink);opacity:.14}
+.form .tp{fill:none;stroke:#e0b800;stroke-width:6}
+.form .pin{fill:var(--pink)}
+.form .hand{font-size:22px}
+.swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:30px}
+.sw{position:relative;padding:58px 0 18px;--s:14px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/var(--s) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/var(--s) 100%;transition:transform .35s}
+.sw:hover{transform:translateY(-6px) rotate(-.6deg)}
+.sw.a{background:radial-gradient(#fff 2.5px,transparent 3px) 0 0/16px 16px,radial-gradient(#ffe36e 2.5px,transparent 3px) 8px 8px/16px 16px,var(--pink)}
+.sw.b{background:repeating-linear-gradient(-45deg,#7ea7e0 0 10px,#b9d3f3 10px 20px,#fff 20px 24px,#b9d3f3 24px 34px)}
+.sw.c{background:repeating-linear-gradient(90deg,rgba(226,51,111,.55) 0 6px,transparent 6px 26px),repeating-linear-gradient(0deg,rgba(28,29,59,.35) 0 6px,transparent 6px 26px),#ffe36e}
+.sw .lbl{position:relative;margin:0 12px 6px;background:var(--paper);color:var(--ink);padding:18px 16px 12px;box-shadow:0 10px 20px -14px rgba(0,0,0,.5)}
+.sw .lbl::before{content:"";position:absolute;inset:5px;border:1.5px dashed var(--line);pointer-events:none}
+.sw h3{font-size:20px;color:var(--pink);margin-bottom:8px}
+.sw ul{list-style:none;margin:0;padding:0}
+.sw li{padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.sw li:last-child{border-bottom:0}
+
+/* experience */
+.time{position:relative;margin-top:26px;padding-left:60px}
+.time::before{content:"";position:absolute;left:21px;top:40px;bottom:30px;border-left:3px dashed var(--pink)}
+.spool{position:absolute;left:0;top:0;width:46px;height:46px}
+.job{position:relative;display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:24px;padding:28px 0;border-bottom:1px dashed var(--line)}
+.job::before{content:"";position:absolute;left:-47px;top:38px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:4px solid var(--pink)}
+.job .yr{align-self:start;position:relative;display:inline-block;width:max-content;background:var(--pink);color:#fff;font-family:"Bodoni Moda",serif;font-size:24px;line-height:1;padding:10px 16px 10px 26px;white-space:nowrap;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%)}
+.job .yr::before{content:"";position:absolute;left:10px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#fff}
+.job h3{margin-bottom:4px}
+.job .where{color:var(--soft);margin-bottom:8px}
+.now{display:inline-block;margin-left:8px;font-family:Caveat,cursive;font-size:22px;color:var(--pink)}
+
+/* contact */
+.contact{position:relative;background:var(--pink);color:#fff;overflow:hidden}
+.cut{position:absolute;left:0;right:0;top:22px;border-top:2px dashed rgba(255,255,255,.7)}
+.cut svg{position:absolute;top:-15px;left:0;width:34px;height:30px;color:#fff;animation:snip 9s linear infinite}
+@keyframes snip{from{left:-40px}to{left:100%}}
+.contact .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:end}
+.contact h2{font-size:clamp(44px,7.5vw,96px)}
+.lines{display:grid;gap:12px}
+.lines a,.lines span{display:block;position:relative;font-size:clamp(18px,2vw,22px);font-weight:500;text-decoration:none;overflow-wrap:anywhere;background:rgba(255,255,255,.12);padding:12px 16px}
+.lines a::after,.lines span::after{content:"";position:absolute;inset:4px;border:1.5px dashed rgba(255,255,255,.55);pointer-events:none}
+.lines small{display:block;font-size:13px;opacity:.9}
+.lines a:hover,.lines a:focus-visible{background:rgba(255,255,255,.22)}
+footer{background:var(--pinkd);color:#fff;font-size:14px;padding:18px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(14,14,34,.95);display:none;grid-template-rows:minmax(0,1fr) auto;padding:16px}
+.lb.open{display:grid;animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+.lb img{max-height:100%;max-width:100%;margin:auto;object-fit:contain;border:6px solid #fff}
+.lb .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;color:#fff;padding-top:12px}
+.lb .bar p{margin:0;flex:1 1 220px}
+.lb .bar b{font-family:Caveat,cursive;font-size:26px}
+.lb .ctl{display:flex;gap:8px}
+.lb button{font:inherit;font-weight:700;min-width:48px;min-height:48px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer;padding:0 16px}
+.lb button:hover,.lb button:focus-visible{background:var(--pink);border-color:var(--pink)}
+
+/* scroll-driven extras, progressive */
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+@keyframes up{from{opacity:0;transform:translateY(46px)}}
+.ttl svg path{stroke-dasharray:7 6;animation:thr linear both;animation-timeline:view();animation-range:entry 20% cover 35%}
+@keyframes thr{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.form .ln{stroke-dasharray:1600;animation:draw linear both;animation-timeline:view();animation-range:entry 10% cover 50%}
+@keyframes draw{from{stroke-dashoffset:1600}to{stroke-dashoffset:0}}
+}}
+@media(max-width:900px){.cover .grid,.rooh .grid,.contact .grid,.skills .grid{grid-template-columns:minmax(0,1fr)}.cover .grid .text{order:2}.about .grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr)}.care{grid-column:1/-1}.needle{width:60%}.form{max-width:300px;margin:0 auto}}
+@media(max-width:720px){.swatches{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav ul{gap:0 14px;font-size:15px}nav .mark{font-size:19px}.about .grid{grid-template-columns:minmax(0,1fr)}.polaroid{margin:10px auto 0;max-width:240px}.hangers{grid-template-columns:repeat(2,minmax(0,1fr))}.hanger:nth-child(3){display:none}.job{grid-template-columns:minmax(0,1fr);gap:10px}.time{padding-left:46px}.time::before{left:14px}.spool{width:32px;height:32px}.job::before{left:-39px}.needle{display:none}.tape .run span{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.needle .thread{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="needle" viewBox="0 0 24 24"><path d="M4 20 19 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/><ellipse cx="19.6" cy="4.4" rx="2.4" ry="1.1" transform="rotate(-45 19.6 4.4)" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="button" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><circle cx="12" cy="12" r="7" fill="none" stroke="#fff" stroke-opacity=".5"/><g fill="#fff"><circle cx="9.5" cy="9.5" r="1.4"/><circle cx="14.5" cy="9.5" r="1.4"/><circle cx="9.5" cy="14.5" r="1.4"/><circle cx="14.5" cy="14.5" r="1.4"/></g></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12Z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></symbol>
+  <symbol id="scissors" viewBox="0 0 34 30"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="6" cy="7" r="4.5"/><circle cx="6" cy="23" r="4.5"/><path d="M10 9 32 22M10 21 32 8" stroke-linecap="round"/></g></symbol>
+</svg>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top"><svg width="20" height="20" aria-hidden="true"><use href="#needle"/></svg>Hasti Vasani</a>
+    <ul>
+      <li><a href="#work">Lookbook</a></li>
+      <li><a href="#rooh">ROOH</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="cover band" id="top">
+  <div class="wrap">
+    <svg class="needle" viewBox="0 0 540 220" aria-hidden="true">
+      <path class="thread" d="M6 200 C 90 120, 150 210, 220 150 S 330 40, 380 110 S 470 170, 500 60"/>
+      <g class="ndl" transform="translate(492 76) rotate(-62)"><path d="M-8 0 L92 0" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M-8 0 L-22 0" stroke="#fff" stroke-width="3" stroke-linecap="round"/><ellipse cx="80" cy="0" rx="8" ry="2.6" fill="#e2336f" stroke="#fff" stroke-width="2"/></g>
+    </svg>
+    <h1 id="name" aria-label="Hasti Vasani"><span class="ln" aria-hidden="true">Hasti</span><span class="ln" aria-hidden="true">Vasani</span></h1>
+    <div class="grid">
+      <div class="text">
+        <div class="role">Fashion designer, Surat <span class="hand">since 2022</span></div>
+        <p>I design ethnic and festive wear, from the first sketch and khakha to the final fitting. My label ROOH Designer makes Navratri chaniya cholis that are made to be danced in.</p>
+        <div class="intro">
+          <div class="stat"><b>2 years</b><span>Diploma, IDT Surat</span></div>
+          <div class="stat"><b>2 awards</b><span>Fashionova 2022 and 2023</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn solid" href="#work"><svg width="18" height="18" aria-hidden="true"><use href="#button"/></svg>See the lookbook</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="rail">
+        <div class="hangers">
+          <figure class="hanger"><svg viewBox="0 0 200 64" aria-hidden="true"><path d="M100 40 V26 C100 10 120 8 121 20 C122 30 110 30 108 24"/><path d="M8 62 L100 36 L192 62"/></svg><div class="pic"><img src="images/runway-red.jpg" alt="Red anarkali with a painted border, on the runway"><span class="tag">Fashion show</span></div></figure>
+          <figure class="hanger"><svg viewBox="0 0 200 64" aria-hidden="true"><path d="M100 40 V26 C100 10 120 8 121 20 C122 30 110 30 108 24"/><path d="M8 62 L100 36 L192 62"/></svg><div class="pic"><img src="images/stage-purple.jpg" alt="Purple blouse with a rust flared skirt, on stage"><span class="tag">Client look</span></div></figure>
+          <figure class="hanger"><svg viewBox="0 0 200 64" aria-hidden="true"><path d="M100 40 V26 C100 10 120 8 121 20 C122 30 110 30 108 24"/><path d="M8 62 L100 36 L192 62"/></svg><div class="pic"><img src="images/yellow-pink.jpg" alt="Yellow flared skirt with fuchsia mirror-work blouse"><span class="tag">Navratri</span></div></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="tapewrap" aria-hidden="true"><div class="tape"><div class="run" id="tape"></div></div></div>
+
+<section class="lookbook band" id="work">
+  <div class="wrap">
+    <div class="head rv">
+      <div>
+        <h2 class="ttl">Lookbook<svg viewBox="0 0 300 18" preserveAspectRatio="none"><path d="M2 10 Q 75 2 150 10 T 298 8"/></svg></h2>
+        <p>Navratri collections, client looks and fashion show work. Tap any look to see it full size.</p>
+      </div>
+      <div class="chips" role="group" aria-label="Filter looks" id="chips"></div>
+    </div>
+    <div class="look" id="look"></div>
+  </div>
+</section>
+
+<section class="rooh band" id="rooh">
+  <div class="wrap grid">
+    <div class="frame rv">
+      <div class="hangtag"><small>Est.</small><b>2022</b><small>ROOH</small></div>
+      <img src="images/group.jpg" alt="Four women in ROOH Designer Navratri chaniya cholis in yellow, purple, teal and red">
+    </div>
+    <div class="rv">
+      <h2 class="ttl" style="margin-bottom:22px">ROOH Designer, my own label<svg viewBox="0 0 300 18" preserveAspectRatio="none"><path d="M2 10 Q 75 2 150 10 T 298 8"/></svg></h2>
+      <p>In 2022 I founded ROOH Designer, a fashion brand specialising in Navratri chaniya choli and traditional ethnic wear. I run it end to end: designing each collection, choosing fabrics, sampling, managing production and quality checks, and looking after every customer.</p>
+      <p>I still run the label today, and I have taken it to fashion exhibitions and pop-up events in three cities.</p>
+      <ul class="cities">
+        <li><svg aria-hidden="true"><use href="#pin"/></svg>Surat</li>
+        <li><svg aria-hidden="true"><use href="#pin"/></svg>Vadodara</li>
+        <li><svg aria-hidden="true"><use href="#pin"/></svg>Mumbai</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="about band" id="about">
+  <div class="wrap grid">
+    <div class="polaroid rv"><img src="images/profile.jpg" alt="Hasti Vasani"><span class="hand">that's me</span></div>
+    <div class="rv">
+      <h2 class="ttl">About me<svg viewBox="0 0 300 18" preserveAspectRatio="none"><path d="M2 10 Q 75 2 150 10 T 298 8"/></svg></h2>
+      <p class="lead">I'm a passionate, detail-minded designer drawn to ethnic wear, garment construction and styling.</p>
+      <p>I hold a two-year Diploma in Fashion Designing from IDT, Institute of Design &amp; Technology. I want to bring my creativity to a professional fashion house, keep exploring new trends and keep growing as a designer.</p>
+    </div>
+    <div class="care rv">
+      <h3>Label details</h3>
+      <div class="row"><small>Education</small><strong>Diploma in Fashion Designing</strong>IDT, Institute of Design &amp; Technology (2 years)</div>
+      <div class="row"><small>Award, 2022</small><strong>Fashionova</strong>Creative Designer</div>
+      <div class="row"><small>Award, 2023</small><strong>Fashionova</strong>Creative Designer</div>
+    </div>
+  </div>
+</section>
+
+<section class="skills band" id="skills">
+  <div class="wrap grid">
+    <div class="form" aria-hidden="true">
+      <svg viewBox="0 0 300 560">
+        <path class="fl" d="M98 214 C70 310 34 410 14 476 Q150 506 286 476 C266 410 230 310 202 214 Z"/>
+        <path class="ln" d="M132 26 H168 V50 C206 56 232 72 236 104 C240 140 214 160 206 188 C204 198 203 206 202 214 H98 C97 206 96 198 94 188 C86 160 60 140 64 104 C68 72 94 56 132 50 Z"/>
+        <path class="ln" d="M132 26 C132 16 168 16 168 26"/>
+        <path class="ln" d="M112 64 Q150 112 188 64"/>
+        <path class="ln" d="M98 214 C70 310 34 410 14 476 Q150 506 286 476 C266 410 230 310 202 214"/>
+        <path class="ln" d="M150 216 V490 M124 216 C110 320 90 410 78 488 M176 216 C190 320 210 410 222 488 M110 216 C84 320 58 410 44 482 M190 216 C216 320 242 410 256 482"/>
+        <path class="ln" d="M150 492 V536 M108 552 L150 536 L192 552"/>
+        <path class="tp" d="M70 120 C120 136 180 136 230 120"/>
+        <circle class="pin" cx="96" cy="130" r="5"/><circle class="pin" cx="204" cy="130" r="5"/><circle class="pin" cx="150" cy="214" r="5"/>
+        <text class="hand" x="196" y="536" fill="currentColor" style="fill:var(--pink)">full flare</text>
+        <text class="hand" x="8" y="112" style="fill:var(--pink)">bust</text>
+      </svg>
+    </div>
+    <div>
+      <h2 class="ttl rv">What I do<svg viewBox="0 0 300 18" preserveAspectRatio="none"><path d="M2 10 Q 75 2 150 10 T 298 8"/></svg></h2>
+      <div class="swatches">
+        <div class="sw a rv"><div class="lbl"><h3>Design &amp; creativity</h3><ul><li>Fashion illustration</li><li>Mood boards &amp; concept development</li><li>Colour combination &amp; coordination</li><li>Trend research &amp; forecasting</li></ul></div></div>
+        <div class="sw b rv"><div class="lbl"><h3>Construction &amp; technical</h3><ul><li>Pattern making &amp; khakha making</li><li>Garment construction</li><li>Cutting &amp; stitching</li><li>Fabric selection</li><li>Fitting &amp; finishing</li></ul></div></div>
+        <div class="sw c rv"><div class="lbl"><h3>Production &amp; coordination</h3><ul><li>Sampling &amp; fit sessions</li><li>Production coordination</li><li>Quality checking</li><li>Design execution</li><li>Customer handling &amp; communication</li></ul></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="exp band" id="experience">
+  <div class="wrap">
+    <h2 class="ttl rv">Experience<svg viewBox="0 0 300 18" preserveAspectRatio="none"><path d="M2 10 Q 75 2 150 10 T 298 8"/></svg></h2>
+    <div class="time">
+      <svg class="spool" viewBox="0 0 46 46" aria-hidden="true"><rect x="6" y="4" width="34" height="7" rx="2" fill="#1c1d3b" opacity=".85"/><rect x="6" y="35" width="34" height="7" rx="2" fill="#1c1d3b" opacity=".85"/><rect x="10" y="11" width="26" height="24" fill="#e2336f"/><path d="M10 15h26M10 19h26M10 23h26M10 27h26M10 31h26" stroke="#fff" stroke-opacity=".35"/></svg>
+      <div class="job rv"><div class="yr">2022 – now</div><div><h3>ROOH Designer <span class="now">current</span></h3><div class="where">Founder, self-owned fashion brand</div><p>Founded and run a label specialising in Navratri chaniya choli and traditional ethnic wear. I've shown it at exhibitions and pop-ups in Surat, Vadodara and Mumbai.</p></div></div>
+      <div class="job rv"><div class="yr">2023 – 24</div><div><h3>Aastha Batra</h3><div class="where">Shop &amp; workshop coordination</div><p>Handled shop management and coordinated the workshop.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact band" id="contact">
+  <div class="cut" aria-hidden="true"><svg><use href="#scissors"/></svg></div>
+  <div class="wrap grid">
+    <div class="rv">
+      <h2>Let's create together</h2>
+      <p style="margin-top:16px">I'm open to roles with design studios and fashion houses, and to custom ethnic and festive wear commissions.</p>
+    </div>
+    <div class="lines rv">
+      <a href="mailto:hastivasani229@gmail.com"><small>Email</small>hastivasani229@gmail.com</a>
+      <a href="tel:+918488869507"><small>Phone</small>+91 84888 69507</a>
+      <a href="https://www.instagram.com/rooh_designer_/"><small>Instagram</small>@rooh_designer_</a>
+      <span><small>Based in</small>Surat, Gujarat</span>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Hasti Vasani</span><span>Designed &amp; stitched in Surat</span></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Look viewer">
+  <img id="lbImg" alt="">
+  <div class="bar"><p id="lbCap"></p><div class="ctl"><button id="lbPrev" aria-label="Previous look">‹</button><button id="lbNext" aria-label="Next look">›</button><button id="lbClose">Close</button></div></div>
+</div>
+
+<script>
+{
+const looks=[
+ {f:"runway-red",t:"Red anarkali",d:"Painted figurative border, on the runway",c:"show"},
+ {f:"yellow-garba",t:"Turmeric yellow chaniya choli",d:"Pink blouse and contrast border, at the garba",c:"navratri"},
+ {f:"teal-anarkali",t:"Teal anarkali",d:"Purple embroidered yoke and border, in performance",c:"client"},
+ {f:"stage-purple",t:"Purple and rust stage look",d:"Corset-style blouse with a flared skirt",c:"client"},
+ {f:"group",t:"ROOH Designer line-up",d:"Four Navratri chaniya cholis",c:"navratri"},
+ {f:"lime-flare",t:"Lime flared chaniya choli",d:"Panelled pink blouse",c:"client"},
+ {f:"yellow-pink",t:"Yellow and fuchsia",d:"Mirror-work blouse with a yellow flared skirt",c:"navratri"},
+ {f:"bell-sleeve",t:"Indo-western set",d:"White bell-sleeve top with a maroon skirt",c:"client"},
+ {f:"stage-twirl",t:"Purple and rust, in motion",d:"Ruffled hem, live on stage",c:"client"},
+ {f:"red-stripe",t:"Red striped lehenga",d:"Vertical stripes with an embroidered blouse",c:"client"},
+ {f:"yellow-hut",t:"Yellow and pink look",d:"Shot on location",c:"navratri"},
+ {f:"potli-bag",t:"Mirror-work potli bag",d:"ROOH Designer bag, styled by a client",c:"client"},
+ {f:"red-stripe-metro",t:"Red striped lehenga",d:"Street styling",c:"navratri"}
+];
+const cats=[["all","All looks"],["navratri","Navratri"],["client","Client looks"],["show","Fashion show"]];
+const rot=[-2.2,1.6,-1,2.1,-1.6,1.1,-2.4,1.8];
+const words=["Chaniya choli","Navratri","Pattern making","Khakha","Fabric selection","Draping","Fit sessions","Client looks","Fashion show","Mood boards","Surat"];
+
+// name letters rise
+const name=document.getElementById("name");
+name.querySelectorAll(".ln").forEach((ln,j)=>{ln.innerHTML=[...ln.textContent].map((ch,i)=>`<span style="animation-delay:${(j*5+i)*55}ms">${ch}</span>`).join("")});
+
+// tape
+const tape=document.getElementById("tape");
+const one=words.map((w,i)=>`<span><i>${(i+1)*10}</i>${w}<svg aria-hidden="true"><use href="#needle"/></svg></span>`).join("");
+tape.innerHTML=one+one;
+
+// lookbook
+const chips=document.getElementById("chips"),grid=document.getElementById("look");
+const lb=document.getElementById("lb"),lbImg=document.getElementById("lbImg"),lbCap=document.getElementById("lbCap");
+let cur="all",shown=[],idx=0,last=null;
+chips.innerHTML=cats.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k==="all"}">${n}</button>`).join("");
+const render=()=>{
+  shown=looks.filter(l=>cur==="all"||l.c===cur);
+  grid.innerHTML=shown.map((l,i)=>`<figure style="--r:${rot[i%rot.length]}deg;--i:${i}"><button type="button" data-i="${i}" aria-label="Open ${l.t}"><img src="images/${l.f}.jpg" alt="${l.t}. ${l.d}" loading="lazy"></button><figcaption><b>${l.t}</b><span>${l.d}</span></figcaption></figure>`).join("");
+};
+const open=i=>{idx=(i+shown.length)%shown.length;const l=shown[idx];lbImg.src=`images/${l.f}.jpg`;lbImg.alt=`${l.t}. ${l.d}`;lbCap.innerHTML="";const b=document.createElement("b");b.textContent=l.t;lbCap.append(b,document.createTextNode(`  ${l.d}`));lb.classList.add("open");document.body.style.overflow="hidden"};
+const close=()=>{lb.classList.remove("open");document.body.style.overflow="";if(last)last.focus()};
+chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.k;chips.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+grid.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;last=b;open(+b.dataset.i);document.getElementById("lbClose").focus()});
+document.getElementById("lbPrev").onclick=()=>open(idx-1);
+document.getElementById("lbNext").onclick=()=>open(idx+1);
+document.getElementById("lbClose").onclick=close;
+lb.addEventListener("click",e=>{if(e.target===lb)close()});
+document.addEventListener("keydown",e=>{if(!lb.classList.contains("open"))return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")open(idx-1);if(e.key==="ArrowRight")open(idx+1)});
+render();
+}
+</script>
+</body>
+</html>
